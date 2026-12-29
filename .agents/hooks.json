@@ -1,0 +1,30 @@
+{
+  "protect-env": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/block-env.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "protect-ui": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/block-ui-edits.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
